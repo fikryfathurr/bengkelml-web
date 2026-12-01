@@ -25,7 +25,7 @@ export function InfoSections() {
         <div className="testimonial-grid">{testimonials.map((item) => <article className="testimonial-card" key={item.name}><div className="stars">{'★'.repeat(item.rating)}</div><p className="quote">“{item.quote}”</p><div className="reviewer"><span className="avatar">{item.name.charAt(0)}</span><span><b>{item.name}</b><small>{item.rank}</small></span><span className="verified">✓</span></div></article>)}</div>
       </section>
       <section className="section faq-section" id="faq">
-        <div className="faq-intro"><p className="eyebrow">PUNYA PERTANYAAN?</p><h2>Yang sering<br /><span>ditanyakan.</span></h2><p>Belum menemukan jawaban? Admin kami siap membantu lewat WhatsApp.</p><a className="text-link" href="https://wa.me/62895391187744" target="_blank" rel="noreferrer">Chat admin <span>↗</span></a></div>
+        <div className="faq-intro"><p className="eyebrow">PUNYA PERTANYAAN?</p><h2>Yang sering<br /><span>ditanyakan.</span></h2><p>Belum menemukan jawaban? Admin kami siap membantu lewat WhatsApp.</p><a className="text-link" href="https://wa.me/6280000000000" target="_blank" rel="noreferrer">Chat admin (Demo) <span>↗</span></a></div>
         <div className="faq-list">{faqs.map((faq, index) => <article className={`faq-item ${activeFaq === index ? 'active' : ''}`} key={faq.question}><button onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>{faq.question}</span><b>{activeFaq === index ? '−' : '+'}</b></button>{activeFaq === index && <p>{faq.answer}</p>}</article>)}</div>
       </section>
       <section className="payment-methods">

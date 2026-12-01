@@ -77,8 +77,9 @@ package.json                 Dependensi & skrip npm
 
 ## Konfigurasi kontak WhatsApp
 
-Pastikan nomor tujuan WhatsApp (`62895391187744` saat ini) sudah sesuai sebelum aplikasi dipublikasikan pada lokasi berikut:
+Aplikasi saat ini memakai nomor contoh (`6280000000000`) dan bukan nomor admin aktif. Ganti nomor demo sebelum fitur WhatsApp dipakai di production:
 
 - `index.html` (fungsi `confirmAndOpenWhatsApp` dan tampilan kontak di drawer/footer)
 - `public/faq/index.html` (tombol *Chat Admin* dan *Chat WhatsApp*)
 - `src/utils/whatsapp.ts` (konstanta `phoneNumber`)
+- `src/components/Footer.tsx` dan `src/components/InfoSections.tsx` (tautan WhatsApp pada footer dan FAQ)

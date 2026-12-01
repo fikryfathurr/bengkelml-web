@@ -16,7 +16,7 @@ export type OrderDetails = {
   mlbbId: string;
 };
 
-const phoneNumber = '62895391187744';
+const phoneNumber = '6280000000000';
 
 export function createOrderMessage(order: OrderDetails): string {
   const selectedHeroes = order.heroes.length ? order.heroes.join(', ') : 'Bebas';
