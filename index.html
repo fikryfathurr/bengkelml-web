@@ -1397,12 +1397,12 @@ footer.section-card { background: rgba(7,6,15,.7) !important; }
         </div>
         <div id="modalSummaryContent" class="receipt-rows" style="background-color:#090812;padding:12px;border-radius:11px;border:1.5px solid #2c2754;"></div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button type="button" class="wa-cta-btn" style="width:100%;" onclick="confirmAndOpenWhatsApp()">
-            Unduh Invoice PNG &amp; Buka WhatsApp
+          <button type="button" class="wa-cta-btn" style="width:100%;" onclick="shareOrderInvoice()">
+            Bagikan Invoice PNG
           </button>
-          <p style="font-size:11px;color:#94a3b8;text-align:center;">Chat admin terbuka dengan draft rincian. Lampirkan PNG yang diunduh, lalu tekan Kirim.</p>
+          <p style="font-size:11px;color:#94a3b8;text-align:center;">Pilih WhatsApp dari menu berbagi, lalu pilih chat admin 083190244468. Jika menu berbagi file tidak tersedia, PNG akan diunduh untuk dilampirkan manual.</p>
           <button type="button" class="secondary-action-btn" style="width:100%;" onclick="copyOrderFormat()">
-            Salin Format Order
+            Salin Rincian Order (Teks)
           </button>
         </div>
       </div>
@@ -2464,7 +2464,7 @@ footer.section-card { background: rgba(7,6,15,.7) !important; }
       document.getElementById('checkoutModal').classList.remove('open');
     }
 
-    function downloadOrderInvoice(message) {
+    function createOrderInvoice(message) {
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Browser tidak mendukung pembuatan invoice PNG.');
@@ -2527,24 +2527,48 @@ footer.section-card { background: rgba(7,6,15,.7) !important; }
         if (line) context.fillText(line, padding, headerHeight + index * lineHeight);
       });
 
+      const binary = atob(canvas.toDataURL('image/png').split(',')[1]);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      return new File([bytes], 'invoice-bengkelml.png', { type: 'image/png' });
+    }
+
+    function downloadOrderInvoice(file) {
+      const url = URL.createObjectURL(file);
       const link = document.createElement('a');
-      link.href = canvas.toDataURL('image/png');
-      link.download = 'invoice-bengkelml.png';
+      link.href = url;
+      link.download = file.name;
       document.body.appendChild(link);
       link.click();
       link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function confirmAndOpenWhatsApp() {
-      const message = buildWhatsAppMessage();
+    async function shareOrderInvoice() {
+      let file;
       try {
-        downloadOrderInvoice(message);
+        file = createOrderInvoice(buildWhatsAppMessage());
       } catch (error) {
         showToast(error instanceof Error ? error.message : 'Gagal membuat invoice PNG.');
         return;
       }
-      closeCheckoutModal();
-      window.open(`https://wa.me/6283190244468?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+
+      const shareText = 'Invoice estimasi order BengkelML. Harga dan ketersediaan dikonfirmasi admin.';
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({ files: [file], title: 'Invoice BengkelML', text: shareText });
+          closeCheckoutModal();
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+          downloadOrderInvoice(file);
+          showToast('Invoice PNG diunduh. Lampirkan file tersebut ke chat admin 083190244468.');
+          return;
+        }
+      }
+
+      downloadOrderInvoice(file);
+      showToast('Invoice PNG diunduh. Lampirkan file tersebut ke chat admin 083190244468.');
     }
 
     function copyOrderFormat() {
