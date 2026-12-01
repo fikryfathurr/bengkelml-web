@@ -680,18 +680,11 @@
   function openInfoMenu(open) {
     const backdrop = document.getElementById('siteDrawerBackdrop');
     const drawer = document.getElementById('siteDrawer');
-    const trigger = document.getElementById('siteBrandTrigger');
+    const trigger = document.getElementById('siteMenuTrigger');
     if (!backdrop || !drawer || !trigger) return;
     backdrop.classList.toggle('open', open);
     drawer.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', String(open));
-  }
-
-  function handleInfoBrandClick(event) {
-    if (window.matchMedia('(max-width: 1079px)').matches) {
-      event.preventDefault();
-      openInfoMenu(true);
-    }
   }
 
   function makeHeader() {
@@ -721,9 +714,10 @@
     return `
       <header class="site-header">
         <div class="site-header-inner">
-        <a class="site-brand" id="siteBrandTrigger" href="/" aria-label="Buka menu navigasi" data-id-aria-label="Buka menu navigasi" data-en-aria-label="Open navigation menu" aria-controls="siteDrawer" aria-expanded="false" onclick="handleInfoBrandClick(event)">
+        <a class="site-brand" href="/" aria-label="Beranda" data-id-aria-label="Beranda" data-en-aria-label="Home">
           <span class="site-brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#090812" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></span><span class="site-brand-name">BENGKEL<span>ML</span><small data-id="Joki Esports S42" data-en="S42 Esports Boosting"></small></span>
           </a>
+        <button type="button" class="site-menu-trigger" id="siteMenuTrigger" aria-label="Buka menu navigasi" data-id-aria-label="Buka menu navigasi" data-en-aria-label="Open navigation menu" aria-controls="siteDrawer" aria-expanded="false" onclick="openInfoMenu(true)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
           <nav class="site-nav" aria-label="Navigasi utama" data-id-aria-label="Navigasi utama" data-en-aria-label="Primary navigation">${nav}</nav>
           <div class="site-actions">
           <button type="button" class="site-currency site-currency-top" onclick="cycleSiteCurrency()" title="Ganti mata uang" data-id-title="Ganti mata uang" data-en-title="Change currency"><span data-currency-code>IDR</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -850,7 +844,6 @@
   window.setSiteCurrency = updateSiteCurrency;
   window.cycleSiteCurrency = cycleSiteCurrency;
   window.openInfoMenu = openInfoMenu;
-  window.handleInfoBrandClick = handleInfoBrandClick;
   window.translateSiteText = (text) => currentLanguage === 'EN' ? translateHomeValue(text) : text;
 
   if (document.body.dataset.page) {

@@ -87,6 +87,16 @@ function App() {
     calculatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  async function sendOrderToWhatsApp() {
+    setCheckoutOpen(false);
+    try {
+      const result = await openWhatsApp(orderMessage());
+      if (result === 'downloaded') showNotice('Gambar order diunduh. Lampirkan file PNG tersebut saat mengirim pesan WhatsApp.');
+    } catch (error) {
+      showNotice(error instanceof Error ? error.message : 'Gagal membuat gambar ringkasan order.');
+    }
+  }
+
   const formattedTotal = new Intl.NumberFormat(calculator.currency === 'IDR' ? 'id-ID' : 'en', {
     style: 'currency',
     currency: calculator.currency,
@@ -142,7 +152,7 @@ function App() {
             <div className="checkout-total"><span>Total estimasi</span><b>{formattedTotal}</b></div>
           </div>
           <p className="checkout-note">Harga final dan ketersediaan booster akan dikonfirmasi oleh admin sebelum pengerjaan.</p>
-          <button className="button button-whatsapp" onClick={() => { openWhatsApp(orderMessage()); setCheckoutOpen(false); }}>Konfirmasi & buka WhatsApp ↗</button>
+          <button className="button button-whatsapp" onClick={() => void sendOrderToWhatsApp()}>Konfirmasi & buka WhatsApp ↗</button>
           <button className="copy-order-button" onClick={copyOrder}>Salin format pesanan</button>
         </section>
       </div>}

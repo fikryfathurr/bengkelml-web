@@ -77,7 +77,7 @@ package.json                 Dependensi & skrip npm
 
 ## Konfigurasi kontak WhatsApp
 
-Aplikasi saat ini memakai nomor contoh (`6280000000000`) dan bukan nomor admin aktif. Ganti nomor demo sebelum fitur WhatsApp dipakai di production:
+Nomor WhatsApp admin saat ini adalah `083190244468`. Untuk tautan `wa.me`, gunakan format internasional tanpa tanda `+`: `6283190244468`.
 
 - `index.html` (fungsi `confirmAndOpenWhatsApp` dan tampilan kontak di drawer/footer)
 - `public/faq/index.html` (tombol *Chat Admin* dan *Chat WhatsApp*)
