@@ -90,8 +90,7 @@ function App() {
   async function sendOrderToWhatsApp() {
     setCheckoutOpen(false);
     try {
-      const result = await openWhatsApp(orderMessage());
-      if (result === 'downloaded') showNotice('Gambar order diunduh. Lampirkan file PNG tersebut saat mengirim pesan WhatsApp.');
+      await openWhatsApp(orderMessage());
     } catch (error) {
       showNotice(error instanceof Error ? error.message : 'Gagal membuat gambar ringkasan order.');
     }
