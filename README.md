@@ -2,7 +2,7 @@
 
 Aplikasi web dan kalkulator layanan **Joki Reguler** serta **Joki Gendong (Mabar)** Mobile Legends: Bang Bang Season 42.
 
-**Web Preview:** <https://bengkelml-nburx2r5m-fikrys-projects-96c906b8.vercel.app/>
+**Web Preview:** https://bengkelml-web.vercel.app
 
 ## Persyaratan
 
