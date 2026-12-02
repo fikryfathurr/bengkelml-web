@@ -665,22 +665,16 @@
   function updateSiteCurrency(currency) {
     const selected = currencyConfig[currency] ? currency : 'IDR';
     localStorage.setItem('bengkelml-currency', selected);
-    document.querySelectorAll('[data-currency-code]').forEach((element) => { element.textContent = selected; });
+    document.querySelectorAll('[data-currency-picker]').forEach((picker) => { picker.value = selected; });
     document.querySelectorAll('[data-price-idr]').forEach((element) => {
       element.textContent = formatMoney(Number(element.dataset.priceIdr), selected);
     });
   }
 
-  function cycleSiteCurrency() {
-    const currencies = Object.keys(currencyConfig);
-    const current = localStorage.getItem('bengkelml-currency') || 'IDR';
-    updateSiteCurrency(currencies[(currencies.indexOf(current) + 1) % currencies.length]);
-  }
-
   function openInfoMenu(open) {
     const backdrop = document.getElementById('siteDrawerBackdrop');
     const drawer = document.getElementById('siteDrawer');
-    const trigger = document.getElementById('siteMenuTrigger');
+    const trigger = document.getElementById('siteBrandTrigger');
     if (!backdrop || !drawer || !trigger) return;
     backdrop.classList.toggle('open', open);
     drawer.classList.toggle('open', open);
@@ -703,24 +697,23 @@
       return `<div class="site-nav-dropdown"><a class="site-nav-link" href="/joki/" ${activePage === key ? 'aria-current="page"' : ''} data-id="Joki" data-en="Boosting"></a><div class="site-nav-dropdown-menu"><a href="/joki/#reguler" data-id="Joki Reguler" data-en="Regular Boost"></a><a href="/joki/#gendong" data-id="Joki Gendong" data-en="Duo Carry"></a></div></div>`;
     }).join('');
     const linkItems = [
-      ['/harga/', 'Harga', 'Pricing'],
-      ['/joki/#reguler', 'Joki Reguler', 'Regular Boost'],
-      ['/joki/#gendong', 'Joki Gendong', 'Duo Carry'],
-      ['/tools/', 'Tools Gratis', 'Free Tools'],
-      ['/blog/', 'Blog', 'Blog'],
-      ['/faq/', 'FAQ', 'FAQ']
+      ['/harga/', 'Harga', 'Pricing', 'harga'],
+      ['/joki/#reguler', 'Joki Reguler', 'Regular Boost', 'joki'],
+      ['/joki/#gendong', 'Joki Gendong', 'Duo Carry', 'joki'],
+      ['/tools/', 'Tools Gratis', 'Free Tools', 'tools'],
+      ['/blog/', 'Blog', 'Blog', 'blog'],
+      ['/faq/', 'FAQ', 'FAQ', 'faq']
     ];
-    const drawerLinks = linkItems.map(([href, id, en]) => `<a href="${href}" data-id="${id}" data-en="${en}"></a>`).join('');
+    const drawerLinks = linkItems.map(([href, id, en, key]) => `<a href="${href}" ${activePage === key ? 'aria-current="page"' : ''} data-id="${id}" data-en="${en}"></a>`).join('');
     return `
       <header class="site-header">
         <div class="site-header-inner">
-        <a class="site-brand" href="/" aria-label="Beranda" data-id-aria-label="Beranda" data-en-aria-label="Home">
+        <a class="site-brand" id="siteBrandTrigger" href="/" aria-label="Beranda" data-id-aria-label="Beranda" data-en-aria-label="Home" aria-controls="siteDrawer" aria-expanded="false" onclick="if(window.matchMedia('(max-width: 1079px)').matches){event.preventDefault();openInfoMenu(true);}">
           <span class="site-brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#090812" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></span><span class="site-brand-name">BENGKEL<span>ML</span><small data-id="Joki Esports S42" data-en="S42 Esports Boosting"></small></span>
           </a>
-        <button type="button" class="site-menu-trigger" id="siteMenuTrigger" aria-label="Buka menu navigasi" data-id-aria-label="Buka menu navigasi" data-en-aria-label="Open navigation menu" aria-controls="siteDrawer" aria-expanded="false" onclick="openInfoMenu(true)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
           <nav class="site-nav" aria-label="Navigasi utama" data-id-aria-label="Navigasi utama" data-en-aria-label="Primary navigation">${nav}</nav>
           <div class="site-actions">
-          <button type="button" class="site-currency site-currency-top" onclick="cycleSiteCurrency()" title="Ganti mata uang" data-id-title="Ganti mata uang" data-en-title="Change currency"><span data-currency-code>IDR</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <label class="site-currency-picker site-currency-top"><span class="visually-hidden" data-id="Pilih mata uang" data-en="Choose currency">Pilih mata uang</span><select class="site-currency" data-currency-picker aria-label="Pilih mata uang" data-id-aria-label="Pilih mata uang" data-en-aria-label="Choose currency" onchange="setSiteCurrency(this.value)"><option value="IDR">IDR · Rupiah</option><option value="MYR">MYR · Ringgit</option><option value="SGD">SGD · Singapore Dollar</option></select></label>
             <label><span class="visually-hidden" data-id="Pilih bahasa" data-en="Choose language">Pilih bahasa</span><select class="site-language" data-language-picker aria-label="Pilih bahasa" data-id-aria-label="Pilih bahasa" data-en-aria-label="Choose language"><option value="ID">ID</option><option value="EN">ENG</option></select></label>
           <a class="site-order" href="/#sec-calculator"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#052016" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-id="Order Sekarang" data-en="Order Now">Order Sekarang</span></a>
           </div>
@@ -728,9 +721,9 @@
       </header>
       <div id="siteDrawerBackdrop" class="site-drawer-backdrop" onclick="openInfoMenu(false)"></div>
       <aside id="siteDrawer" class="site-drawer" aria-label="Navigasi situs" data-id-aria-label="Navigasi situs" data-en-aria-label="Site navigation">
-        <div class="site-drawer-head"><span class="site-brand-name">BENGKEL<span>ML</span></span><button type="button" class="site-drawer-close" aria-label="Tutup menu" data-id-aria-label="Tutup menu" data-en-aria-label="Close menu" onclick="openInfoMenu(false)">×</button></div>
+        <div class="site-drawer-head"><a class="site-brand-name" href="/" aria-label="Kembali ke beranda" data-id-aria-label="Kembali ke beranda" data-en-aria-label="Back to home" onclick="openInfoMenu(false)">BENGKEL<span>ML</span></a><button type="button" class="site-drawer-close" aria-label="Tutup menu" data-id-aria-label="Tutup menu" data-en-aria-label="Close menu" onclick="openInfoMenu(false)">×</button></div>
         <nav class="site-drawer-links">${drawerLinks}</nav>
-        <button type="button" class="site-currency site-currency-drawer" onclick="cycleSiteCurrency()"><span data-currency-code>IDR</span> · <span data-id="Ganti mata uang" data-en="Change currency">Ganti mata uang</span></button>
+        <label class="site-currency-picker site-currency-drawer"><span class="visually-hidden" data-id="Pilih mata uang" data-en="Choose currency">Pilih mata uang</span><select class="site-currency" data-currency-picker aria-label="Pilih mata uang" data-id-aria-label="Pilih mata uang" data-en-aria-label="Choose currency" onchange="setSiteCurrency(this.value)"><option value="IDR">IDR · Rupiah</option><option value="MYR">MYR · Ringgit</option><option value="SGD">SGD · Singapore Dollar</option></select></label>
         <div class="site-drawer-note" data-id="Jasa joki MLBB Season 42. Tanpa cheat, harga transparan, dan admin siap membantu." data-en="MLBB Season 42 rank boosting. No cheats, transparent pricing, and a helpful admin team."></div>
       </aside>`;
   }
@@ -842,7 +835,6 @@
 
   window.setSiteLanguage = setSiteLanguage;
   window.setSiteCurrency = updateSiteCurrency;
-  window.cycleSiteCurrency = cycleSiteCurrency;
   window.openInfoMenu = openInfoMenu;
   window.translateSiteText = (text) => currentLanguage === 'EN' ? translateHomeValue(text) : text;
 
